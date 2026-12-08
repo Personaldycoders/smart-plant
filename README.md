@@ -4,9 +4,7 @@ Sistem pemantauan tanaman dan penyiraman berbasis ESP8266. Dashboard web menampi
 
 ## Video Demo
 
-[![Demo Smart Plant](docs/demo-preview.gif)](smart-plant-720p.mp4)
-
-[Tonton video lengkap](smart-plant-720p.mp4)
+https://github.com/user-attachments/assets/d9cd4b7f-5d6d-43dc-b1e2-fd69c108215e
 
 ## Komponen
 

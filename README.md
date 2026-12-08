@@ -4,7 +4,9 @@ Sistem pemantauan tanaman dan penyiraman berbasis ESP8266. Dashboard web menampi
 
 ## Video Demo
 
-[Tonton video demo Smart Plant](smart-plant-720p.mp4)
+[![Demo Smart Plant](docs/demo-preview.gif)](smart-plant-720p.mp4)
+
+[Tonton video lengkap](smart-plant-720p.mp4)
 
 ## Komponen
 
@@ -93,11 +95,3 @@ Template kredensial SFTP tersedia di `.env.local.example`. Salin menjadi `.env.l
 Sebelum memakai `deploy/deploy.sh`, sesuaikan path lokal, path remote, domain, serta konfigurasi `web/ecosystem.config.js`. Skrip yang tersedia masih menggunakan path instalasi tertentu. Siapkan `.env` di server secara terpisah, pasang dependency backend, dan jalankan dengan PM2. Aktifkan HTTPS pada domain backend.
 
 `deploy/backup.sh` menyalin database JSON ke folder backup dan menghapus backup berumur lebih dari 14 hari. Sesuaikan `DB_DATA_DIR` sebelum menjalankannya.
-
-## File Privat
-
-`.gitignore` mengecualikan file `.env` beserta variannya, `config.h`, database dan sesi login, dependency, hasil build, serta dokumen internal. Template `.example` tetap disertakan agar konfigurasi dapat dibuat ulang. Isi template hanya dengan placeholder.
-
-Video demo tetap disertakan agar tautan di atas dapat dibuka dari repository. Periksa isi video sebelum memublikasikannya.
-
-Sebelum commit, periksa daftar file dengan `git status --short` dan isi perubahan dengan `git diff --cached`. `.gitignore` tidak menghapus rahasia yang sudah pernah masuk commit; jika pernah terpublikasi, cabut atau ganti kredensialnya.

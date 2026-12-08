@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17181d" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>Kondisi tanaman - Smart Plant</title>
+  <script src="assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-mode="AUTO">
+  <a class="skip-link" href="#dashboard">Langsung ke konten</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <span class="brand">Smart Plant<span class="brand-period">.</span></span>
+      <div class="conn-status" role="status"><span class="conn-dot" aria-hidden="true"></span><span id="conn-text">Memuat status perangkat...</span></div>
+      <a href="/login.html" class="btn-ghost" id="logout-link">Keluar</a>
+    </div>
+  </header>
+  <main class="main" id="dashboard" tabindex="-1">
+    <aside class="demo-notice" id="demo-notice" hidden><strong>Mode demo</strong><span>Data contoh. Kontrol pompa disimulasikan.</span><a href="/login.html">Masuk ke perangkat</a></aside>
+    <section class="page" id="home" aria-labelledby="home-title">
+      <div class="page-heading">
+        <div><h1 id="home-title">Kondisi tanaman</h1><p>Pantau sensor dan atur penyiraman dari sini.</p></div>
+        <p class="refresh-note"><span class="refresh-dot" aria-hidden="true"></span>Pembaruan otomatis <span>·</span> Setiap 10 detik</p>
+      </div>
+      <div class="overview">
+        <section class="sensor-panel" aria-labelledby="sensor-heading">
+          <div class="section-heading"><h2 id="sensor-heading">Pembacaan sensor</h2><span class="section-note">Tanah &amp; udara</span></div>
+          <div class="sensor-grid">
+            <article class="panel sensor-cell soil-cell">
+              <div class="sensor-top"><h3 id="soil-label">Kelembapan tanah</h3><span class="sensor-status" id="soil-status">Memuat</span></div>
+              <div class="sensor-value-wrap"><output class="sensor-value" id="soil_moisture" aria-labelledby="soil-label">--</output><span class="sensor-unit">%</span></div>
+              <div class="soil-meter" aria-hidden="true"><span id="soil-meter-fill"></span><i></i></div>
+              <p class="sensor-note">Perhatikan jika di bawah 30%.</p>
+            </article>
+            <article class="panel sensor-cell"><h3 id="air-temp-label">Suhu udara</h3><div class="sensor-value-wrap"><output class="sensor-value" id="air_temp" aria-labelledby="air-temp-label">--</output><span class="sensor-unit">°C</span></div><p class="sensor-note">Suhu di sekitar tanaman.</p></article>
+            <article class="panel sensor-cell"><h3 id="air-humidity-label">Kelembapan udara</h3><div class="sensor-value-wrap"><output class="sensor-value" id="air_humidity" aria-labelledby="air-humidity-label">--</output><span class="sensor-unit">%</span></div><p class="sensor-note">Kadar air di udara.</p></article>
+          </div>
+          <p class="data-note" id="sensor-message" role="status">Menunggu pembacaan sensor.</p>
+        </section>
+        <section class="panel control-panel" aria-labelledby="control-heading">
+          <div class="section-heading"><h2 id="control-heading">Penyiraman</h2><output class="pump-state" id="pump" aria-label="Status pompa" aria-live="polite">--</output></div>
+          <div class="control-content">
+            <p class="control-label">Mode penyiraman</p>
+            <div class="seg" role="group" aria-label="Mode penyiraman"><button class="seg-btn" data-mode="AUTO" aria-pressed="true" type="button">Otomatis</button><button class="seg-btn" data-mode="MANUAL" aria-pressed="false" type="button">Manual</button></div>
+            <button class="btn-primary btn-water" id="water-btn" type="button" disabled aria-describedby="hint">Siram 10 detik</button>
+            <div class="countdown-track" id="countdown-track" hidden aria-hidden="true"><span id="countdown-fill"></span></div>
+            <p class="hint" id="hint" role="status">Mode MANUAL untuk mengaktifkan tombol siram.</p>
+          </div>
+        </section>
+      </div>
+      <a class="section-link" href="#grafik">Lihat perubahan sensor dalam 24 jam <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="page" id="grafik" aria-labelledby="grafik-title" hidden>
+      <div class="page-heading"><div><h1 id="grafik-title">Perubahan dalam 24 jam</h1><p>Lihat pembacaan sensor sepanjang hari.</p></div><span class="page-period">24 jam terakhir</span></div>
+      <div class="charts-grid">
+        <section class="panel chart-panel" aria-labelledby="soil-chart-heading">
+          <div class="chart-heading"><h2 id="soil-chart-heading">Kelembapan tanah <span>(%)</span></h2><span class="chart-reading" id="soil-chart-reading">--</span></div>
+          <div class="chart-legend"><span><i class="legend-line" aria-hidden="true"></i>Kelembapan tanah</span><span><i class="legend-line legend-threshold" aria-hidden="true"></i>Batas 30% &amp; 60%</span></div>
+          <div class="chart-wrap"><canvas id="chart-soil" role="img" aria-label="Grafik kelembapan tanah 24 jam dengan batas 30% dan 60%" hidden></canvas><p class="chart-empty" id="chart-soil-empty" role="status">Memuat grafik kelembapan tanah...</p></div>
+        </section>
+        <section class="panel chart-panel" aria-labelledby="air-chart-heading">
+          <div class="chart-heading"><h2 id="air-chart-heading">Suhu udara <span>(°C)</span></h2><span class="chart-reading" id="air-chart-reading">--</span></div>
+          <div class="chart-legend"><span><i class="legend-line legend-air" aria-hidden="true"></i>Suhu udara</span></div>
+          <div class="chart-wrap"><canvas id="chart-air" role="img" aria-label="Grafik suhu udara 24 jam" hidden></canvas><p class="chart-empty" id="chart-air-empty" role="status">Memuat grafik suhu udara...</p></div>
+        </section>
+      </div>
+      <p class="data-note">Garis putus-putus menandai batas kelembapan tanah. Waktu mengikuti zona waktu perangkatmu.</p>
+      <details class="chart-data"><summary>Lihat data grafik sebagai tabel</summary><div class="table-wrap"><table><caption>Pembacaan sensor 24 jam terakhir</caption><thead><tr><th scope="col">Waktu</th><th scope="col">Tanah (%)</th><th scope="col">Suhu (°C)</th></tr></thead><tbody id="chart-data-body"><tr><td colspan="3">Memuat data...</td></tr></tbody></table></div></details>
+    </section>
+    <section class="page" id="riwayat" aria-labelledby="riwayat-title" hidden>
+      <div class="page-heading"><div><h1 id="riwayat-title">Riwayat terbaru</h1><p>Catatan penyiraman dan pembacaan terakhir.</p></div><span class="page-period">24 jam terakhir</span></div>
+      <section class="panel event-panel" aria-labelledby="event-heading">
+        <div class="section-heading"><h2 id="event-heading">Aktivitas penyiraman</h2><span class="section-note" id="event-source">Sesi ini</span></div>
+        <ul class="event-list" id="event-list"><li class="empty-state">Belum ada aktivitas penyiraman di sesi ini.</li></ul>
+        <p class="data-note event-note" id="event-note">Perintah dari dashboard dicatat selama sesi ini. Pembacaan sensor tersedia di bawah.</p>
+      </section>
+      <section class="panel log-panel" aria-labelledby="log-heading">
+        <div class="section-heading"><h2 id="log-heading">Pembacaan sensor</h2><span class="section-note">10 pembacaan terakhir</span></div>
+        <div class="table-wrap"><table class="log-table"><thead><tr><th scope="col">Waktu</th><th scope="col">Suhu (°C)</th><th scope="col">Udara (%)</th><th scope="col">Tanah (%)</th><th scope="col">Pompa</th></tr></thead><tbody id="log-body"><tr><td colspan="5" class="empty-state">Memuat riwayat sensor...</td></tr></tbody></table></div>
+      </section>
+    </section>
+    <section class="page" id="profil" aria-labelledby="profil-title" hidden>
+      <div class="page-heading"><div><h1 id="profil-title">Profil</h1><p>Akses dashboard dan preferensi tampilan.</p></div></div>
+      <div class="profile-grid">
+        <section class="panel profile-panel" aria-labelledby="access-heading">
+          <div class="section-heading"><h2 id="access-heading">Akses dashboard</h2><span class="profile-mark" aria-hidden="true">SP</span></div>
+          <dl class="profile-details"><div><dt>Sesi</dt><dd id="profile-session">Administrator</dd></div><div><dt>Perangkat</dt><dd id="profile-device">Memuat status...</dd></div><div><dt>Mode penyiraman</dt><dd id="profile-mode">Otomatis</dd></div></dl>
+          <a class="btn-ghost profile-action" href="/login.html" id="profile-logout">Keluar dari dashboard</a>
+        </section>
+        <section class="panel profile-panel" aria-labelledby="appearance-heading">
+          <div class="section-heading"><h2 id="appearance-heading">Tampilan</h2></div>
+          <div class="appearance-content"><label for="theme-select">Tema warna</label><select id="theme-select"><option value="system">Ikuti sistem</option><option value="light">Terang</option><option value="dark">Gelap</option></select><p class="data-note">Tema otomatis mengikuti preferensi sistem, kecuali kamu memilih tema lain.</p></div>
+        </section>
+      </div>
+    </section>
+    <footer class="page-footer"><span>Smart Plant</span><span>Tanah, udara, dan penyiraman.</span></footer>
+  </main>
+  <div class="nav-shell">
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <div class="nav-items">
+        <a class="nav-item" href="#home" data-page="home" aria-label="Home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h5v-6h3v6h5V9"/></svg><span class="nav-label">Home</span></a>
+        <a class="nav-item" href="#grafik" data-page="grafik" aria-label="Grafik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5V20h17M7.5 14.5l4-5 4 2.5 5-7"/></svg><span class="nav-label">Grafik</span></a>
+        <a class="nav-item" href="#riwayat" data-page="riwayat" aria-label="Riwayat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8A9 9 0 1 1 3 15M3.5 3.5V8h4.5M12 7v5l3.5 2"/></svg><span class="nav-label">Riwayat</span></a>
+        <a class="nav-item" href="#profil" data-page="profil" aria-label="Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2.5a7.5 7.5 0 0 1 15 0V21"/></svg><span class="nav-label">Profil</span></a>
+      </div>
+      <span class="home-indicator" aria-hidden="true"></span>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="alert" hidden></div>
+  <script src="assets/demo.js"></script>
+  <script src="assets/app.js"></script>
+  <script id="chart-library" src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" async></script>
+</body>
+</html>

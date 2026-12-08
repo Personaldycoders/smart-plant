@@ -1,0 +1,54 @@
+# Kredensial lokal; hanya template kosong yang boleh masuk Git
+.env
+.env.*
+*.env
+!.env.example
+!.env.*.example
+!*.example.env
+config.h
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+/deploy/known_hosts
+
+# Database, sesi login, dan backup lokal
+data/
+backups/
+backup/
+*.bak
+*.log
+
+# Dependency, cache, dan hasil build
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pio/
+.cache/
+build/
+dist/
+out/
+*.o
+*.elf
+*.hex
+*.bin
+
+# Dokumen internal dan tooling lokal
+*.[mM][dD]
+!/README.md
+.agents/
+.claude/
+.codex/
+.cursor/
+.vscode/
+.idea/
+anti-slop/
+skills-lock.json
+
+# File sementara editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17181d" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>Masuk - Smart Plant</title>
+  <script src="assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="login-page">
+  <main class="login-main">
+    <div class="login-intro">
+      <span class="brand">Smart Plant<span class="brand-period">.</span></span>
+      <div class="login-intro-content">
+        <p class="login-headline">Pantau <span>tanaman.</span><br>Atur penyiraman.</p>
+        <p class="login-description">Suhu, kelembapan, dan kontrol pompa dalam satu dashboard.</p>
+      </div>
+      <p class="login-intro-footer">Monitor tanaman &amp; penyiraman</p>
+    </div>
+    <div class="login-form-wrap">
+      <form class="login-panel" id="login-form" novalidate>
+        <h1 class="login-title">Masuk ke dashboard</h1>
+        <p class="login-subtitle">Gunakan password untuk mengakses tanamanmu.</p>
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" name="password" class="form-input" autocomplete="current-password" placeholder="Masukkan password" required aria-describedby="password-error">
+          <p class="form-error" id="password-error" aria-live="polite" hidden></p>
+        </div>
+        <button type="submit" class="btn-primary btn-full" id="submit-btn" aria-live="polite">Masuk</button>
+        <a class="login-demo" href="/?demo=1#home">Coba dashboard dengan data contoh</a>
+      </form>
+      <p class="login-form-footer">Smart Plant</p>
+    </div>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>
